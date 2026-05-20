@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 50%, #fad0c4 100%);
+    font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+}
+
+/* карточка открытки */
+.card {
+    max-width: 550px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(2px);
+    border-radius: 56px;
+    padding: 30px 25px 45px 25px;
+    box-shadow: 0 30px 45px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255,255,240,0.6);
+    text-align: center;
+    transition: transform 0.25s ease;
+    animation: float 3s infinite ease-in-out;
+    position: relative;
+    z-index: 10;
+}
+
+.card:hover {
+    transform: scale(1.01);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+/* фото или милая эмодзи-картинка */
+.avatar {
+    width: 140px;
+    height: 140px;
+    background: #ffb7b2;
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2);
+    border: 3px solid white;
+    background: #ffe0db;
+}
+
+/* заголовок */
+h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, #c2366b, #e84393);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+.sub {
+    font-size: 1.1rem;
+    color: #a0405e;
+    margin-bottom: 24px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+}
+
+/* основное сообщение */
+.message {
+    background: #fff2f0;
+    border-radius: 48px;
+    padding: 20px 20px;
+    margin: 20px 0;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: #2d1b1f;
+    font-weight: 500;
+    border: 1px solid #ffcfc9;
+    box-shadow: 0 8px 14px rgba(0,0,0,0.05);
+}
+
+.message p {
+    margin: 8px 0;
+}
+
+.signature {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.9rem;
+    color: #b13e5c;
+    margin-top: 10px;
+}
+
+button {
+    background: #ff7b89;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 60px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    margin-top: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 8px 18px #ff7b8955;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+button:hover {
+    background: #e8606f;
+    transform: scale(0.97);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* сердечки, которые летают */
+.heart {
+    position: fixed;
+    bottom: 0;
+    pointer-events: none;
+    font-size: 26px;
+    user-select: none;
+    z-index: 999;
+    animation: flyUp 4s linear forwards;
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    80% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    margin-top: 28px;
+    font-size: 13px;
+    color: #b3828b;
+}
